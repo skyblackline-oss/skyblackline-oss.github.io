@@ -846,51 +846,51 @@
 
 
   /* ========== リンク：札・チケット・索引（箇条書きにしない） ========== */
-  .ticket-board{position:relative;margin-top:18px}
-  .board-label{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-family:var(--font-sans);font-size:10px;font-weight:900;letter-spacing:.22em;color:var(--ink-muted)}
+  .ticket-board{position:relative;margin-top:12px}
+  .board-label{display:flex;align-items:center;gap:10px;margin:16px 0 9px;font-family:var(--font-sans);font-size:10px;font-weight:900;letter-spacing:.22em;color:var(--ink-muted)}
   .board-label::before{content:"";width:22px;height:8px;background:var(--vermilion);transform:rotate(-3deg);box-shadow:2px 3px 6px rgba(183,74,56,.25)}
   .board-label.store::before{background:var(--slate-plane)}
   .board-label::after{content:"";flex:1;border-top:1px dashed rgba(34,38,36,.35)}
-  .ticket-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-  .ticket{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:118px;padding:16px 16px 14px 18px;border:1.5px solid rgba(34,38,36,.72);box-shadow:0 1px 0 rgba(255,255,255,.75) inset,5px 7px 16px rgba(31,42,38,.10);overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;-webkit-tap-highlight-color:transparent}
+  .ticket-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .ticket{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;padding:12px 13px 11px 15px;border:1.5px solid rgba(34,38,36,.72);box-shadow:0 1px 0 rgba(255,255,255,.75) inset,5px 7px 16px rgba(31,42,38,.10);overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;-webkit-tap-highlight-color:transparent}
   .ticket::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 12% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(155deg,transparent 55%,rgba(34,38,36,.07));pointer-events:none}
   .ticket::after{content:"";position:absolute;right:34px;top:0;bottom:0;border-left:2px dashed rgba(34,38,36,.28);pointer-events:none}
   .ticket:hover,.ticket:focus-visible,.ticket.is-touched{transform:translate(-2px,-4px) rotate(-.4deg);box-shadow:0 1px 0 rgba(255,255,255,.85) inset,9px 13px 22px rgba(31,42,38,.16)}
   .ticket:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
   .ticket .hole{position:absolute;right:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--paper-soft);border:1.5px solid rgba(34,38,36,.55);box-shadow:inset 2px 2px 4px rgba(34,38,36,.18);z-index:2}
   .ticket .no{font-family:var(--font-sans);font-size:10px;font-weight:900;letter-spacing:.2em;opacity:.62}
-  .ticket .icon{width:30px;height:30px;display:grid;place-items:center;border:1.8px solid currentColor;border-radius:50%;font-family:var(--font-sans);font-size:15px;font-weight:900;line-height:1;background:rgba(255,253,248,.45)}
-  .ticket .icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ticket .icon{width:27px;height:27px;display:grid;place-items:center;border:1.8px solid currentColor;border-radius:50%;font-family:var(--font-sans);font-size:15px;font-weight:900;line-height:1;background:rgba(255,253,248,.45)}
+  .ticket .icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   /* 公式ロゴ／それらしき形（Threads・X・InstagramはSimple Icons CC0、noteはnアイコン風の自作SVG） */
-  .ticket .icon.brand{width:34px;height:34px;background:rgba(255,253,248,.82);box-shadow:0 2px 5px rgba(31,42,38,.12)}
-  .ticket .icon.brand svg{width:19px;height:19px;fill:currentColor;stroke:none}
+  .ticket .icon.brand{width:30px;height:30px;background:rgba(255,253,248,.82);box-shadow:0 2px 5px rgba(31,42,38,.12)}
+  .ticket .icon.brand svg{width:17px;height:17px;fill:currentColor;stroke:none}
   .ticket .icon.brand-threads{color:#111}
   .ticket .icon.brand-x{color:#111}
   .t-x .icon.brand-x{background:rgba(255,253,248,.92);border-color:rgba(255,253,248,.9)}
   .ticket .icon.brand-note{color:#000;border-radius:9px;background:#fff}
-  .ticket .icon.brand-note svg{width:20px;height:20px}
+  .ticket .icon.brand-note svg{width:18px;height:18px}
   .ticket .icon.brand-ig{border-color:rgba(214,41,118,.55)}
   .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-right:28px;position:relative;z-index:1}
   .ticket-bottom{position:relative;z-index:1;padding-right:28px}
-  .ticket .t-name{display:block;font-size:24px;font-weight:900;letter-spacing:.02em;line-height:1.15}
-  .ticket .t-note{display:block;margin-top:5px;font-family:var(--font-sans);font-size:11.5px;font-weight:700;letter-spacing:.04em;opacity:.72;line-height:1.5}
+  .ticket .t-name{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;line-height:1.15}
+  .ticket .t-note{display:block;margin-top:3px;font-family:var(--font-sans);font-size:10.5px;font-weight:700;letter-spacing:.04em;opacity:.72;line-height:1.5}
   .ticket .t-arrow{position:absolute;right:44px;bottom:12px;font-family:var(--font-sans);font-weight:900;font-size:16px;transition:transform .22s ease}
   .ticket:hover .t-arrow,.ticket:focus-visible .t-arrow,.ticket.is-touched .t-arrow{transform:translate(3px,-3px)}
   .ticket .barcode{position:absolute;left:18px;bottom:10px;width:54px;height:14px;opacity:.38;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 10px,currentColor 10px 13px,transparent 13px 15px)}
   .ticket.has-barcode .ticket-bottom{padding-bottom:20px}
   /* 大きさに差をつける編集レイアウト */
-  .t-note-big{grid-column:span 6;min-height:154px;background:linear-gradient(145deg,#f7e8c8,#ecd9ae);color:#2c2a20;transform:rotate(-.6deg)}
-  .t-note-big .t-name{font-size:42px}
+  .t-note-big{grid-column:span 6;min-height:118px;background:linear-gradient(145deg,#f7e8c8,#ecd9ae);color:#2c2a20;transform:rotate(-.6deg)}
+  .t-note-big .t-name{font-size:34px}
   .t-note-big .vertical{position:absolute;right:98px;top:14px;writing-mode:vertical-rl;font-size:12px;font-weight:900;letter-spacing:.32em;color:var(--vermilion)}
   .t-threads{grid-column:span 3;background:linear-gradient(150deg,#d7e7df,#bcd4c9);transform:rotate(.5deg)}
   .t-x{grid-column:span 3;background:linear-gradient(150deg,#354d63,#26394b);color:#f3ede0;transform:rotate(-.5deg)}
   .t-x .hole{background:#26394b;border-color:rgba(243,237,224,.6)}
   .t-x::after{border-left-color:rgba(243,237,224,.35)}
-  .t-ig{grid-column:span 6;min-height:104px;background:linear-gradient(120deg,#f3e3d3,#e9d8c8 55%,#d8e4dc);transform:rotate(.35deg)}
+  .t-ig{grid-column:span 6;min-height:86px;background:linear-gradient(120deg,#f3e3d3,#e9d8c8 55%,#d8e4dc);transform:rotate(.35deg)}
   .t-ig .ticket-bottom{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
   .t-ig .t-note{margin-top:0}
-  .t-shop{grid-column:span 6;min-height:148px;background:linear-gradient(145deg,#2b3f52,#1f2f3f);color:#f6f1e6;transform:rotate(-.45deg)}
-  .t-shop .t-name{font-size:36px}
+  .t-shop{grid-column:span 6;min-height:118px;background:linear-gradient(145deg,#2b3f52,#1f2f3f);color:#f6f1e6;transform:rotate(-.45deg)}
+  .t-shop .t-name{font-size:26px}
   .t-shop .hole{background:#22384c;border-color:rgba(246,241,230,.6)}
   .t-shop::after{border-left-color:rgba(246,241,230,.35)}
   .t-shop .open-sign{position:absolute;right:98px;top:16px;border:2px solid #dfaa74;color:#dfaa74;padding:3px 9px;font-family:var(--font-sans);font-size:10px;font-weight:900;letter-spacing:.24em;transform:rotate(4deg)}
@@ -898,13 +898,13 @@
   .t-store-ig{grid-column:span 3;background:linear-gradient(150deg,#f1e2c4,#e6d3ab);transform:rotate(-.6deg)}
   .ticket .tape-mini{position:absolute;top:-7px;left:26px;width:54px;height:16px;background:rgba(227,203,161,.78);border-left:1px dashed rgba(34,38,36,.18);border-right:1px dashed rgba(34,38,36,.18);transform:rotate(-4deg);z-index:3;pointer-events:none}
   @media (max-width:720px){
-    .ticket-grid{gap:10px}
-    .ticket{min-height:112px;padding:14px 13px 12px 15px}
-    .t-note-big{min-height:142px}.t-note-big .t-name{font-size:34px}
+    .ticket-grid{gap:8px}
+    .ticket{min-height:92px;padding:11px 11px 10px 13px}
+    .t-note-big{min-height:108px}.t-note-big .t-name{font-size:29px}
     .t-shop .t-name{font-size:30px}
-    .ticket .t-name{font-size:20px}
+    .ticket .t-name{font-size:18px}
     .t-threads,.t-x,.t-store-threads,.t-store-ig{grid-column:span 3}
-    .ticket .t-note{font-size:11px}
+    .ticket .t-note{font-size:10px}
   }
 
   /* カード */
