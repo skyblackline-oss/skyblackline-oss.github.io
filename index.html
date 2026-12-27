@@ -252,7 +252,7 @@
   .hero {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 276px 52px;
+    grid-template-columns: minmax(0, 1fr) 168px 44px;
     gap: 28px;
     padding: 44px 0 42px;
     border-bottom: 3px double var(--rule);
@@ -439,7 +439,7 @@
   .portrait-frame-wrap {
     position: relative;
     width: 100%;
-    max-width: 276px;
+    max-width: 168px;
   }
 
   /* 後ろの色面カード（少しずらしてポスターの重なりを演出） */
@@ -1017,7 +1017,7 @@
   /* ========== レスポンシブ ========== */
   @media (max-width: 920px) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) 232px 42px;
+      grid-template-columns: minmax(0, 1fr) 150px 40px;
       gap: 20px;
       padding: 34px 0 34px;
     }
@@ -1081,8 +1081,8 @@
     }
 
     .hero {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
+      grid-template-columns: minmax(0, 1fr) 118px;
+      gap: 16px;
       padding: 26px 0 30px;
     }
 
@@ -1100,7 +1100,7 @@
     }
 
     .hero-title {
-      font-size: clamp(60px, 19vw, 96px);
+      font-size: clamp(44px, 12.5vw, 72px); white-space: nowrap;
       text-shadow:
         0 -1px 0 rgba(255, 255, 255, 0.7),
         4px 5px 0 rgba(200, 220, 212, 0.72),
@@ -1118,25 +1118,26 @@
 
     /* モバイルでも写真＋細い縦書き柱を並べてZINEらしさを残す */
     .visual-band {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 38px;
-      gap: 16px;
-      align-items: stretch;
+      display: block;
     }
+    .pillar { display: none; }
 
     .portrait-col {
       align-items: flex-start;
     }
 
     .portrait-frame-wrap {
-      max-width: 248px;
+      max-width: 118px;
     }
 
     .photo-stamp {
-      width: 42px;
-      height: 42px;
-      font-size: 18px;
+      width: 34px;
+      height: 34px;
+      font-size: 15px;
     }
+    .photo-caption { font-size: 11px; flex-wrap: nowrap; white-space: nowrap; }
+    .photo-caption span:last-child { font-size: 8px; letter-spacing: 0.08em; }
+    .photo-card { padding: 7px 7px 10px; }
 
     .pillar {
       min-height: 0;
@@ -1292,7 +1293,7 @@
 
       <!-- ギミック3：スクロールで少し流れる縦書きの柱 -->
       <div class="pillar" aria-hidden="true">
-        <div class="pillar-text" id="pillarText">話してもいいし<span class="pillar-accent">、</span>話さなくてもいい<span class="pillar-accent">。</span></div>
+        <div class="pillar-text" id="pillarText">居場所を開け続ける記録<span class="pillar-accent">。</span></div>
       </div>
     </div>
   </section>
@@ -1305,7 +1306,7 @@
         <span>EKODA</span><span class="marquee-sep">✦</span>
         <span>WRITING</span><span class="marquee-sep">✦</span>
         <span>NOTE</span><span class="marquee-sep">✦</span>
-        <span>話しても、話さなくても</span><span class="marquee-sep">✦</span>
+        <span>江古田から開け続ける</span><span class="marquee-sep">✦</span>
         <span>居場所を開け続ける記録</span><span class="marquee-sep">✦</span>
       </div>
       <div class="marquee-group">
@@ -1313,7 +1314,7 @@
         <span>EKODA</span><span class="marquee-sep">✦</span>
         <span>WRITING</span><span class="marquee-sep">✦</span>
         <span>NOTE</span><span class="marquee-sep">✦</span>
-        <span>話しても、話さなくても</span><span class="marquee-sep">✦</span>
+        <span>江古田から開け続ける</span><span class="marquee-sep">✦</span>
         <span>居場所を開け続ける記録</span><span class="marquee-sep">✦</span>
       </div>
     </div>
@@ -1404,7 +1405,7 @@
               <h3>居場所を開け続ける記録</h3>
               <span class="work-badge">書くこと</span>
             </div>
-            <p>店と文章の両方で続けていること。話してもいいし、話さなくてもいい。</p>
+            <p>店と文章の両方で続けていること。</p>
           </article>
 
           <article class="work-card">
@@ -1412,7 +1413,7 @@
               <h3>bar moja（江古田）</h3>
               <span class="work-badge">イベントバー</span>
             </div>
-            <p>店長として開け続けている場所。話してもいいし、話さなくてもいい。</p>
+            <p>店長として開け続けている場所。</p>
           </article>
         </div>
 
@@ -1440,7 +1441,7 @@
     { label: "朝",   dot: "#d29f54", glow: "rgba(210, 159, 84, 0.22)", text: "開けること、書くこと。静かなはじまりの記録。" },
     { label: "昼",   dot: "#6b918c", glow: "rgba(107, 145, 140, 0.22)", text: "開けること、書くこと。どちらも居場所の作り方。" },
     { label: "夕方", dot: "#b74a38", glow: "rgba(183, 74, 56, 0.20)", text: "江古田で、居場所を開け続ける記録。" },
-    { label: "夜",   dot: "#2b3f52", glow: "rgba(43, 63, 82, 0.22)",  text: "話してもいいし、話さなくてもいい。" },
+    { label: "夜",   dot: "#2b3f52", glow: "rgba(43, 63, 82, 0.22)",  text: "江古田で、居場所を開け続ける記録。" },
     { label: "深夜", dot: "#556878", glow: "rgba(85, 104, 120, 0.22)", text: "静かな時間に、これまでの文章と記録を。" }
   ];
 
@@ -1485,8 +1486,8 @@
     "押印「開」— 居場所を開け続ける",
     "押印「書」— 書くことも居場所の作り方",
     "押印「録」— 居場所を開け続ける記録",
-    "押印「談」— 話してもいいし",
-    "押印「黙」— 話さなくてもいい"
+    "押印「談」— 店で交わす言葉の記録",
+    "押印「黙」— 静かな時間の記録"
   ];
   let sealIdx = 0;
 
