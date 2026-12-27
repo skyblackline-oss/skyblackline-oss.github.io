@@ -995,6 +995,26 @@
     background: rgba(255, 250, 242, 0.65);
   }
 
+
+  /* ========== 最近の投稿（X・Instagram 公式埋め込み） ========== */
+  .panel-wrap.feed-wrap::before{background:linear-gradient(155deg,rgba(227,203,161,.72),rgba(200,220,212,.78))}
+  .panel.feed-panel{background:linear-gradient(160deg,rgba(252,249,242,.97),rgba(242,238,228,.95))}
+  .feed-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;align-items:start}
+  .feed-col{min-width:0}
+  .feed-label{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-family:var(--font-sans);font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--ink-muted)}
+  .feed-label::before{content:"";width:20px;height:8px;background:var(--vermilion);transform:rotate(-3deg)}
+  .feed-label.ig::before{background:linear-gradient(90deg,#fa7e1e,#d62976,#962fbf)}
+  .feed-label::after{content:"";flex:1;border-top:1px dashed rgba(34,38,36,.35)}
+  .feed-box{border:1.5px solid rgba(34,38,36,.55);background:rgba(255,253,248,.88);box-shadow:5px 7px 16px rgba(31,42,38,.08);padding:10px;min-height:180px}
+  .feed-box iframe{max-width:100%!important}
+  .feed-fallback{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:22px 18px;font-weight:900;font-size:18px}
+  .feed-fallback small{font-family:var(--font-sans);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-muted)}
+  .feed-box .instagram-media{margin:0 auto!important;min-width:0!important}
+  @media (max-width:720px){
+    .feed-grid{grid-template-columns:1fr;gap:22px}
+    .feed-box{padding:8px}
+  }
+
   /* ========== フッター ========== */
   footer {
     margin-top: 26px;
@@ -1460,6 +1480,31 @@
       </section>
     </div>
 
+    <div class="panel-wrap feed-wrap" id="feed">
+      <section class="panel feed-panel" aria-labelledby="feed-heading">
+        <div class="panel-head">
+          <h2 id="feed-heading">最近の投稿</h2>
+          <span class="panel-kicker">X / INSTAGRAM</span>
+        </div>
+        <div class="feed-grid">
+          <div class="feed-col">
+            <p class="feed-label">X — @kanett3214</p>
+            <div class="feed-box">
+              <a class="twitter-timeline feed-fallback" data-lang="ja" data-height="560" data-theme="light" data-chrome="noheader nofooter noborders transparent" data-dnt="true" href="https://twitter.com/kanett3214?ref_src=twsrc%5Etfw">X @kanett3214<small>読み込めない時は、こちらから開けます</small></a>
+            </div>
+          </div>
+          <div class="feed-col">
+            <p class="feed-label ig">INSTAGRAM — @kanett3214</p>
+            <div class="feed-box">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/kanett3214/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;margin:0 auto;max-width:540px;min-width:0;padding:0;width:100%;">
+                <a class="feed-fallback" href="https://www.instagram.com/kanett3214/" target="_blank" rel="noopener noreferrer">Instagram @kanett3214<small>読み込めない時は、こちらから開けます</small></a>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <footer>
@@ -1577,6 +1622,34 @@
     el.addEventListener("touchend", clear, { passive: true });
     el.addEventListener("touchcancel", clear, { passive: true });
   });
+
+  /* 4. 最近の投稿：公式埋め込みを、近づいた時にだけ読み込む */
+  const feedSection = document.getElementById("feed");
+  if (feedSection) {
+    let feedLoaded = false;
+    const loadFeed = () => {
+      if (feedLoaded) return;
+      feedLoaded = true;
+      ["https://platform.twitter.com/widgets.js", "https://www.instagram.com/embed.js"].forEach((src) => {
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = src;
+        s.charset = "utf-8";
+        document.body.appendChild(s);
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          loadFeed();
+          io.disconnect();
+        }
+      }, { rootMargin: "600px 0px" });
+      io.observe(feedSection);
+    } else {
+      loadFeed();
+    }
+  }
 })();
 </script>
 </body>
