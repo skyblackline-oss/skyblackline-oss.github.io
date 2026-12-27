@@ -1225,10 +1225,9 @@
   .scene-caption{display:flex;justify-content:space-between;font-family:var(--font-sans);font-size:9px;font-weight:900;letter-spacing:.18em;color:var(--ink-muted);padding:5px 1px 3px;border-top:1px dotted rgba(34,38,36,.3)}
   /* 文章側のモチーフ列（本・ペン・湯のみ・灯り） */
   .motif-row{display:flex;align-items:stretch;gap:0;margin-top:26px;max-width:560px;border-top:1px solid rgba(34,38,36,.28);border-bottom:1px solid rgba(34,38,36,.28)}
-  .motif{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 9px;color:var(--slate-plane)}
+  .motif{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 4px 12px;color:var(--slate-plane)}
   .motif+.motif{border-left:1px dotted rgba(34,38,36,.28)}
   .motif svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .motif span{font-family:var(--font-sans);font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--ink-muted)}
   .motif:nth-child(2){color:var(--vermilion)}
   .motif:nth-child(3){color:var(--mint-deep)}
   .motif:nth-child(4){color:#a5762f}
@@ -1260,7 +1259,6 @@
     .lead{font-size:14.5px;line-height:1.95}
     .motif-row{margin-top:20px}
     .motif svg{width:24px;height:24px}
-    .motif span{font-size:9px}
     .footer-scene svg{width:128px}
   }
 </style>
@@ -1317,10 +1315,10 @@
 
 
       <div class="motif-row" aria-hidden="true">
-        <div class="motif"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M9 7h6"/></svg><span>本</span></div>
-        <div class="motif"><svg viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L9 20H4v-5Z"/><path d="m12.5 6.5 5 5"/><path d="M4 20c3-1 6-1 9 0"/></svg><span>ペン</span></div>
-        <div class="motif"><svg viewBox="0 0 24 24"><path d="M5 10h11v6a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4Z"/><path d="M16 11h1.5a2.8 2.8 0 0 1 0 5.6H16"/><path d="M8.5 3.5c-.8 1.2.8 1.8 0 3M12 3.5c-.8 1.2.8 1.8 0 3"/></svg><span>湯のみ</span></div>
-        <div class="motif"><svg viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M7 21h10M9.5 21v-3h5v3"/><path d="M7.5 15.5h9L14 6h-4Z"/><circle cx="12" cy="11.5" r="1.6"/></svg><span>灯り</span></div>
+        <div class="motif"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M9 7h6"/></svg></div>
+        <div class="motif"><svg viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L9 20H4v-5Z"/><path d="m12.5 6.5 5 5"/><path d="M4 20c3-1 6-1 9 0"/></svg></div>
+        <div class="motif"><svg viewBox="0 0 24 24"><path d="M5 10h11v6a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4Z"/><path d="M16 11h1.5a2.8 2.8 0 0 1 0 5.6H16"/><path d="M8.5 3.5c-.8 1.2.8 1.8 0 3M12 3.5c-.8 1.2.8 1.8 0 3"/></svg></div>
+        <div class="motif"><svg viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M7 21h10M9.5 21v-3h5v3"/><path d="M7.5 15.5h9L14 6h-4Z"/><circle cx="12" cy="11.5" r="1.6"/></svg></div>
       </div>
 
       <!-- ギミック2：タップで押されて少し回る判子 -->
@@ -1346,7 +1344,6 @@
             </div>
             <figcaption class="photo-caption">
               <span>フゥム</span>
-              <span>EKODA / NOTE</span>
             </figcaption>
           </figure>
         </div>
@@ -1371,7 +1368,6 @@
             </g>
             <circle cx="112" cy="79" r="1" fill="#222624"/><circle cx="120" cy="79" r="1" fill="#222624"/>
           </svg>
-          <div class="scene-caption"><span>EKODA</span><span>STAIRS / LAMP</span></div>
         </div>
       </div>
 
