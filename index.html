@@ -2098,7 +2098,7 @@
   const targets=document.querySelectorAll(".panel,.ticket,.door,.feed-col");
   if (!reduced && "IntersectionObserver" in window) {
     targets.forEach((el,i)=>{ el.classList.add("reveal"); el.style.transitionDelay=((i%4)*70)+"ms"; });
-    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); setTimeout(()=>{e.target.style.transitionDelay="0ms";},950);} }),{rootMargin:"0px 0px -8% 0px",threshold:.08});
     targets.forEach(el=>io.observe(el));
   }
 
