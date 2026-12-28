@@ -1547,6 +1547,84 @@
     .marquee-wrap{transform:none}
     .ticket:hover,.ticket:focus-visible{transform:none}
   }
+  /* === 2026-12-28 フルパワーアップ（kei「今まで導入してきたものを全て使って」） ===
+     型: ムードボード(紙/ミント/朱/灯り)・動きは一点集中を拡張(GSAP型スクロール演出をvanillaで)・
+     3D演出(Three.js型をCSS 3D+canvasの光の塵で軽量に)・Lottie型SVGアニメ(猫/灯り)・
+     AIっぽさ自己レビュー(均一カード化を避け、札ごとの傾きと紙の質感を残す)。
+     このブロックと末尾script・扉セクションを消せば直前に戻る。 */
+  html{scroll-behavior:smooth}
+  body{transition:background-color 1.2s ease}
+  /* 時間帯で誌面全体が色づく */
+  html[data-mood="朝"] body{background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(34,38,36,.036) 32px),radial-gradient(ellipse 90% 70% at 6% 2%,rgba(255,236,196,.95),transparent 60%),radial-gradient(ellipse 75% 65% at 94% 16%,rgba(206,226,218,.5),transparent 60%),linear-gradient(155deg,#f8efdb,#eff1ea 55%,#e6eee9)}
+  html[data-mood="夕方"] body{background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(60,36,28,.05) 32px),radial-gradient(ellipse 85% 65% at 88% 6%,rgba(242,190,140,.75),transparent 58%),radial-gradient(ellipse 80% 70% at 8% 90%,rgba(183,74,56,.16),transparent 60%),linear-gradient(160deg,#f4e7d2,#eee9dc 52%,#e3e6da)}
+  html[data-mood="夜"] body{background-color:#31454f;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(250,247,240,.05) 32px),radial-gradient(ellipse 70% 55% at 82% 8%,rgba(242,212,155,.34),transparent 55%),radial-gradient(ellipse 90% 75% at 10% 100%,rgba(43,63,82,.9),transparent 65%),linear-gradient(165deg,#3d545e,#31454f 55%,#2a3d46)}
+  html[data-mood="深夜"] body{background-color:#2a3a44;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(250,247,240,.045) 32px),radial-gradient(ellipse 60% 45% at 84% 6%,rgba(242,212,155,.22),transparent 55%),linear-gradient(165deg,#354a55,#2a3a44 60%,#24333d)}
+  html[data-mood="夜"] .time-strip,html[data-mood="深夜"] .time-strip,
+  html[data-mood="夜"] .hero-copy,html[data-mood="深夜"] .hero-copy,
+  html[data-mood="夜"] .pillar,html[data-mood="深夜"] .pillar,
+  html[data-mood="夜"] footer,html[data-mood="深夜"] footer{color:#f3eee3}
+  html[data-mood="夜"] .lead,html[data-mood="深夜"] .lead{color:rgba(243,238,227,.88)}
+  html[data-mood="夜"] .sub-tag,html[data-mood="深夜"] .sub-tag{color:#f0b49a}
+  html[data-mood="夜"] .time-btn,html[data-mood="深夜"] .time-btn,html[data-mood="夜"] .time-hint,html[data-mood="深夜"] .time-hint{color:#f3eee3}
+  html[data-mood="夜"] .stamp-status,html[data-mood="深夜"] .stamp-status{color:rgba(243,238,227,.75)}
+  html[data-mood="夜"] .hero-title,html[data-mood="深夜"] .hero-title{text-shadow:4px 4px 0 rgba(107,145,140,.55),10px 12px 34px rgba(0,0,0,.45)}
+  /* 読書の進み＝階段を降りる細い線 */
+  #scrollProgress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--vermilion),#d29f54);z-index:60;box-shadow:0 1px 8px rgba(183,74,56,.45)}
+  /* ヒーロー奥行き */
+  .hero{position:relative;perspective:1200px}
+  #dustCanvas{position:absolute;inset:-30px -10px;pointer-events:none;z-index:0;opacity:.9}
+  .hero-copy,.visual-band{position:relative;z-index:1}
+  .hero-title{text-shadow:3px 3px 0 rgba(200,220,212,.9),9px 11px 0 rgba(183,74,56,.14)}
+  .hero-title .period{display:inline-block;animation:periodPulse 3.2s ease-in-out infinite}
+  @keyframes periodPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.08)}}
+  .photo-card{transform-style:preserve-3d;will-change:transform;transition:box-shadow .35s ease}
+  .photo-card:hover{box-shadow:0 2px 0 rgba(255,255,255,.8) inset,22px 30px 48px rgba(31,42,38,.24),4px 8px 18px rgba(31,42,38,.12)}
+  .plane-arch{animation:archBreath 7s ease-in-out infinite}
+  @keyframes archBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .motif svg{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .motif:hover svg{transform:translateY(-4px) rotate(-4deg) scale(1.12)}
+  /* 扉セクション「開ける／書く」 */
+  .doors{max-width:1040px;margin:0 auto;padding:8px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .door{position:relative;overflow:hidden;text-align:left;cursor:pointer;border:1px solid var(--rule);border-radius:4px;padding:26px 26px 24px;min-height:168px;font-family:var(--font-serif);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
+  .door:hover{transform:translateY(-5px);box-shadow:14px 20px 36px rgba(31,42,38,.18)}
+  .door:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+  .door-open{background:linear-gradient(160deg,#2b3f52,#223242);color:#f3eee3}
+  .door-write{background:linear-gradient(160deg,#faf7f0,#f1e8d2);color:var(--ink)}
+  .door .door-big{font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:.08em;line-height:1.2}
+  .door .door-small{margin-top:10px;font-size:13.5px;line-height:1.9;opacity:.88;min-height:3.8em}
+  .door .door-arch{position:absolute;right:22px;bottom:0;width:74px;height:118px;border:2px solid currentColor;border-bottom:0;border-radius:40px 40px 0 0;opacity:.5;transition:all .6s ease}
+  .door-open.is-lit .door-arch{background:radial-gradient(ellipse at 50% 78%,rgba(242,212,155,.95),rgba(242,212,155,.12) 68%);opacity:1;box-shadow:0 0 44px rgba(242,212,155,.75)}
+  .door-write .door-pen{position:absolute;right:26px;bottom:22px;font-size:30px;transform:rotate(-18deg);transition:transform .5s ease}
+  .door-write.is-writing .door-pen{animation:penMove 1.1s ease-in-out infinite}
+  @keyframes penMove{0%,100%{transform:rotate(-18deg) translate(0,0)}50%{transform:rotate(-10deg) translate(-7px,3px)}}
+  .type-line{display:inline-block;border-right:2px solid var(--vermilion);padding-right:3px;animation:caretBlink 1s steps(1) infinite}
+  @keyframes caretBlink{50%{border-color:transparent}}
+  /* スクロールで立ち上がる（GSAP ScrollTrigger型） */
+  .reveal{opacity:0;transform:translateY(34px) rotate(.4deg)}
+  .reveal.is-in{opacity:1;transform:none;transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+  /* 札: 3D傾き＋光の走り */
+  .ticket{transform-style:preserve-3d;will-change:transform}
+  .ticket::before{background:radial-gradient(420px circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.62),transparent 46%),linear-gradient(155deg,transparent 55%,rgba(34,38,36,.07))}
+  @media(hover:hover){
+    .ticket:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:0 2px 0 rgba(255,255,255,.85) inset,18px 26px 42px rgba(31,42,38,.20)}
+  }
+  .panel{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,16px 22px 44px rgba(31,42,38,.14),6px 8px 0 rgba(107,145,140,.20)}
+  /* 猫が階段を少し歩く */
+  .footer-scene svg{animation:catBob 2.6s ease-in-out infinite}
+  @keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @media(max-width:720px){
+    .doors{grid-template-columns:1fr;gap:12px;padding:0 0 2px}
+    .door{min-height:138px;padding:20px 20px 18px}
+    .door .door-arch{width:56px;height:92px;right:16px}
+    #dustCanvas{inset:-16px -4px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-title .period,.plane-arch,.door-write.is-writing .door-pen,.footer-scene svg,.type-line{animation:none}
+    .reveal{opacity:1;transform:none}
+    .door,.ticket,.photo-card{transition:none}
+    body{transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -1684,6 +1762,21 @@
   </div>
 
   <!-- メイン：目次（リンク） -->
+  
+  <!-- 開ける／書く の扉（2026-12-28 フルパワーアップ） -->
+  <section class="doors" aria-label="開けることと書くこと">
+    <button class="door door-open" id="doorOpen" type="button" aria-pressed="false">
+      <span class="door-big">開ける</span>
+      <span class="door-small" id="doorOpenText" style="display:block">扉を押すと、灯りがつきます。</span>
+      <span class="door-arch" aria-hidden="true"></span>
+    </button>
+    <button class="door door-write" id="doorWrite" type="button" aria-pressed="false">
+      <span class="door-big">書く</span>
+      <span class="door-small" style="display:block"><span class="type-line" id="typeLine">書いたり、開けたり</span></span>
+      <span class="door-pen" aria-hidden="true">✎</span>
+    </button>
+  </section>
+
   <main>
     <div class="panel-wrap links-wrap" id="links">
       <section class="panel links-panel" aria-labelledby="links-heading">
@@ -1974,6 +2067,98 @@
     },{passive:true});
     update();
   }
+})();
+</script>
+
+<script>
+/* 2026-12-28 フルパワーアップ: 時間帯テーマ/光の塵/3D傾き/スクロール演出/扉 */
+(() => {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* 時間帯ラベルと誌面テーマを同期 */
+  const label = document.getElementById("timeLabel");
+  const syncMood = () => {
+    const el = document.querySelector("#timeNote .time-tag");
+    if (el) document.documentElement.dataset.mood = el.textContent.trim();
+  };
+  syncMood();
+  const note = document.getElementById("timeNote");
+  if (note && "MutationObserver" in window) new MutationObserver(syncMood).observe(note,{childList:true,subtree:true});
+
+  /* スクロール進捗 */
+  const bar=document.createElement("div"); bar.id="scrollProgress"; bar.setAttribute("aria-hidden","true"); document.body.appendChild(bar);
+  let ticking=false;
+  const onScroll=()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{
+    const h=document.documentElement; const max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%"; ticking=false; }); };
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+  /* スクロールで立ち上がる */
+  const targets=document.querySelectorAll(".panel,.ticket,.door,.feed-col");
+  if (!reduced && "IntersectionObserver" in window) {
+    targets.forEach((el,i)=>{ el.classList.add("reveal"); el.style.transitionDelay=((i%4)*70)+"ms"; });
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+    targets.forEach(el=>io.observe(el));
+  }
+
+  /* 札と写真の3D傾き＋光 */
+  if (fine && !reduced) {
+    document.querySelectorAll(".ticket,.photo-card").forEach(el=>{
+      el.addEventListener("pointermove",ev=>{
+        const r=el.getBoundingClientRect();
+        const x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+        el.style.setProperty("--mx",(x*100)+"%"); el.style.setProperty("--my",(y*100)+"%");
+        el.style.setProperty("--ry",((x-.5)*7).toFixed(2)+"deg");
+        el.style.setProperty("--rx",((.5-y)*6).toFixed(2)+"deg");
+        if (el.classList.contains("photo-card"))
+          el.style.transform=`perspective(900px) rotateX(${((.5-y)*8).toFixed(2)}deg) rotateY(${((x-.5)*10).toFixed(2)}deg) translateY(-4px)`;
+      });
+      el.addEventListener("pointerleave",()=>{ el.style.transform=""; el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); });
+    });
+  }
+
+  /* ヒーローの光の塵（canvas、画面外・非表示では止める） */
+  const hero=document.querySelector(".hero");
+  if (hero && !reduced) {
+    const cv=document.createElement("canvas"); cv.id="dustCanvas"; cv.setAttribute("aria-hidden","true");
+    hero.prepend(cv);
+    const ctx=cv.getContext("2d"); let W=0,H=0,parts=[],running=true,visible=true;
+    const resize=()=>{ const r=hero.getBoundingClientRect(); W=cv.width=Math.max(1,r.width); H=cv.height=Math.max(1,r.height);
+      const n=Math.min(70,Math.floor(W/16));
+      parts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,s:.12+Math.random()*.35,ph:Math.random()*6.28})); };
+    resize(); window.addEventListener("resize",resize,{passive:true});
+    if ("IntersectionObserver" in window) new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(hero);
+    document.addEventListener("visibilitychange",()=>{running=!document.hidden;});
+    let t=0;
+    (function loop(){ requestAnimationFrame(loop); if(!running||!visible) return; t+=.016;
+      ctx.clearRect(0,0,W,H);
+      for(const p of parts){ p.y-=p.s; p.x+=Math.sin(t+p.ph)*.18; if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+        const a=.16+.30*Math.abs(Math.sin(t*.7+p.ph));
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29);
+        ctx.fillStyle=`rgba(210,159,84,${a.toFixed(3)})`; ctx.fill(); }
+    })();
+  }
+
+  /* 扉: 開ける=灯り / 書く=タイプライター（既存の言葉だけ） */
+  const doorOpen=document.getElementById("doorOpen"), doorOpenText=document.getElementById("doorOpenText");
+  if (doorOpen) doorOpen.addEventListener("click",()=>{
+    const lit=doorOpen.classList.toggle("is-lit");
+    doorOpen.setAttribute("aria-pressed",String(lit));
+    doorOpenText.textContent=lit?"開け続けます。次号は、店で。":"扉を押すと、灯りがつきます。";
+  });
+  const doorWrite=document.getElementById("doorWrite"), typeLine=document.getElementById("typeLine");
+  const phrases=["書いたり、開けたり","居場所を開け続ける記録","開け続けます。次号は、店で。"];
+  let pi=0,typing=false;
+  if (doorWrite && typeLine) doorWrite.addEventListener("click",()=>{
+    if (typing) return; pi=(pi+1)%phrases.length;
+    const text=phrases[pi];
+    if (reduced){ typeLine.textContent=text; return; }
+    typing=true; doorWrite.classList.add("is-writing"); doorWrite.setAttribute("aria-pressed","true");
+    let i=0; typeLine.textContent="";
+    const iv=setInterval(()=>{ i++; typeLine.textContent=text.slice(0,i);
+      if(i>=text.length){ clearInterval(iv); typing=false; doorWrite.classList.remove("is-writing"); } },85);
+  });
 })();
 </script>
 </body>
