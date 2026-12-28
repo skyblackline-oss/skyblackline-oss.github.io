@@ -1461,6 +1461,92 @@
     .ticket .t-note{white-space:normal}
     .panel-wrap::before{inset:9px -7px -9px 9px}
   }
+
+  /* === 2026-12-28 変化版（kei「もっと変化を感じるくらいのブラッシュアップ」） ===
+     方向: 夜の店先ポスター。色は既存の紙・ミント・朱・スレートのまま反転させ、
+     ヒーローを濃い色面にして名前を光らせる。札は不揃いに、文字帯は朱に。
+     このブロックを消せば直前（1cca854）に戻る。 */
+  .masthead{border-bottom:3px solid var(--vermilion)}
+  .hero{
+    margin:18px -3.2vw 0;padding:64px 3.2vw 84px;
+    background:
+      radial-gradient(ellipse 70% 90% at 88% 8%,rgba(200,220,212,.28),transparent 60%),
+      radial-gradient(ellipse 55% 70% at 4% 96%,rgba(183,74,56,.20),transparent 62%),
+      linear-gradient(158deg,#2e4356 0%,#223242 52%,#1a2836 100%);
+    border-bottom:none;
+    box-shadow:0 30px 60px rgba(26,40,54,.28);
+  }
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+    background:repeating-linear-gradient(90deg,var(--vermilion) 0 46px,#e3cba1 46px 58px,rgba(200,220,212,.8) 58px 104px)}
+  .plane-arch{background:linear-gradient(150deg,rgba(227,203,161,.5),rgba(154,188,179,.42) 70%);
+    border-color:rgba(243,238,227,.25);opacity:1}
+  .plane-strip{background:rgba(227,203,161,.55);border-left-color:var(--vermilion);width:190px;height:12px;bottom:30px}
+  .kicker{background:linear-gradient(145deg,#f6f1e4,#e9dfc9);color:#223242;border-color:#e3cba1}
+  .sub-tag{color:#e8b7a6}
+  .hero-title{color:#f7f2e6;text-shadow:7px 8px 0 rgba(107,145,140,.55),14px 20px 34px rgba(0,0,0,.35)}
+  .hero-title .period{color:#e0684f;text-shadow:5px 6px 0 rgba(227,203,161,.5),10px 14px 24px rgba(0,0,0,.3)}
+  .deck{color:#f3eee3}
+  .deck::after{content:"";display:block;width:88px;height:4px;margin-top:16px;background:var(--vermilion)}
+  .lead{color:rgba(243,238,227,.86)}
+  .motif-row{border-top-color:rgba(243,238,227,.35);border-bottom-color:rgba(243,238,227,.35)}
+  .motif{color:#c8dcd4}.motif+.motif{border-left-color:rgba(243,238,227,.3)}
+  .motif:nth-child(2){color:#e8a08c}.motif:nth-child(3){color:#a9c9bd}.motif:nth-child(4){color:#e3cba1}
+  .hanko-btn{background:linear-gradient(150deg,#fbf6ea,#f0e4cf)}
+  .stamp-status{color:rgba(243,238,227,.8)}
+  .pillar{border-left-color:rgba(243,238,227,.35)}
+  .pillar-text{color:#f3eee3;font-size:21px}
+  .pillar-accent{color:#e0684f}
+  .portrait-col{transform:rotate(1.6deg)}
+  .photo-card{border:6px solid #faf7f0}
+  .portrait-scene{transform:rotate(-1.4deg)}
+  /* 入場の振り付け（名前→一行→説明→写真） */
+  @keyframes posterIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes photoIn{from{opacity:0;transform:rotate(5deg) translateY(30px)}to{opacity:1;transform:rotate(1.6deg)}}
+  .kicker-row{animation:posterIn .7s cubic-bezier(.22,1,.36,1) both}
+  .hero-copy .lead,.hero-copy .motif-row,.hero-copy .stamp-row{animation:posterIn .8s cubic-bezier(.22,1,.36,1) .28s both}
+  .portrait-col{animation:photoIn .9s cubic-bezier(.22,1,.36,1) .18s both}
+  /* 文字帯: 朱色に、少し傾けて貼る */
+  .marquee-wrap{margin:-14px -3.2vw 0;transform:rotate(-1.1deg) scale(1.02);z-index:5;
+    background:linear-gradient(180deg,#c0523c,#a83f2c);color:#fbf3e4;
+    border-top:2px solid #7e2f20;border-bottom:2px solid #7e2f20;
+    box-shadow:0 16px 30px rgba(126,47,32,.3)}
+  .marquee-group{font-size:14px;padding:13px 18px;letter-spacing:.3em}
+  .marquee-sep{color:#e3cba1}
+  /* 誌面: 見出しを大きく、札は不揃いに強弱 */
+  main{padding-top:84px}
+  .panel-head h2{font-size:34px}
+  .panel-head{border-bottom:3px solid var(--ink)}
+  .group-label{font-size:12px;color:var(--vermilion)}
+  .t-note-big{transform:rotate(-.7deg) translateY(-4px)}
+  .t-threads{transform:rotate(.6deg) translateY(6px)}
+  .t-x{transform:rotate(-.5deg) translateY(-2px)}
+  .t-ig{transform:rotate(.4deg) translateY(5px)}
+  .t-shop{transform:rotate(-.6deg) translateY(-4px)}
+  .t-store-threads{transform:rotate(.7deg) translateY(6px)}
+  .t-store-ig{transform:rotate(-.7deg) translateY(-2px)}
+  .ticket:hover,.ticket:focus-visible,.ticket.is-touched{transform:translate(-2px,-7px) rotate(0deg) scale(1.015)}
+  .panel.feed-panel{background:linear-gradient(160deg,rgba(230,239,233,.98),rgba(200,220,212,.9))}
+  @media (max-width:920px){
+    .hero{padding:52px 3.2vw 72px}
+  }
+  @media (max-width:720px){
+    .hero{margin:12px -18px 0;padding:38px 18px 46px;gap:14px}
+    .plane-arch{opacity:.55;right:-84px}
+    .hero-title{font-size:clamp(52px,15vw,72px)}
+    .deck{font-size:19px}
+    .deck::after{width:64px;margin-top:12px}
+    .lead{font-size:14px}
+    .portrait-col{margin-top:38px}
+    .marquee-wrap{margin:-10px -18px 0}
+    .marquee-group{font-size:12px;padding:11px 14px}
+    main{padding-top:60px}
+    .panel-head h2{font-size:23px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .kicker-row,.hero-copy .lead,.hero-copy .motif-row,.hero-copy .stamp-row,.portrait-col{animation:none}
+    .marquee-wrap{transform:none}
+    .ticket:hover,.ticket:focus-visible{transform:none}
+  }
 </style>
 </head>
 <body>
