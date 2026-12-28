@@ -338,15 +338,15 @@
     /* ポスター風の薄い色面エコーと紙の立体感 */
     text-shadow:
       0 -1px 0 rgba(255, 255, 255, 0.7),
-      6px 7px 0 rgba(200, 220, 212, 0.72),
-      10px 14px 24px rgba(34, 38, 36, 0.10);
+      3px 4px 0 rgba(200, 220, 212, 0.35),
+      6px 8px 16px rgba(34, 38, 36, 0.05);
   }
 
   .hero-title .period {
     color: var(--vermilion);
     text-shadow:
-      4px 5px 0 rgba(227, 203, 161, 0.72),
-      8px 12px 20px rgba(183, 74, 56, 0.16);
+      2px 3px 0 rgba(227, 203, 161, 0.35),
+      5px 7px 14px rgba(183, 74, 56, 0.08);
   }
 
   .deck {
@@ -1154,8 +1154,8 @@
       font-size: clamp(44px, 12.5vw, 72px); white-space: nowrap;
       text-shadow:
         0 -1px 0 rgba(255, 255, 255, 0.7),
-        4px 5px 0 rgba(200, 220, 212, 0.72),
-        6px 10px 18px rgba(34, 38, 36, 0.10);
+        2px 3px 0 rgba(200, 220, 212, 0.35),
+        4px 6px 12px rgba(34, 38, 36, 0.05);
     }
 
     .deck {
@@ -1483,8 +1483,8 @@
   .plane-strip{background:rgba(227,203,161,.55);border-left-color:var(--vermilion);width:190px;height:12px;bottom:30px}
   .kicker{background:linear-gradient(145deg,#f6f1e4,#e9dfc9);color:#223242;border-color:#e3cba1}
   .sub-tag{color:#e8b7a6}
-  .hero-title{color:#f7f2e6;text-shadow:0 1px 0 rgba(0,0,0,.25),3px 4px 0 rgba(107,145,140,.55),7px 10px 22px rgba(0,0,0,.35)}
-  .hero-title .period{color:#e0684f;text-shadow:0 1px 0 rgba(0,0,0,.2),2px 3px 0 rgba(227,203,161,.5),5px 8px 16px rgba(0,0,0,.3)}
+  .hero-title{color:#f7f2e6;text-shadow:0 1px 0 rgba(0,0,0,.12),2px 2px 0 rgba(107,145,140,.28),4px 6px 14px rgba(0,0,0,.18)}
+  .hero-title .period{color:#e0684f;text-shadow:0 1px 0 rgba(0,0,0,.1),1px 2px 0 rgba(227,203,161,.25),3px 5px 10px rgba(0,0,0,.15)}
   .deck{color:#f3eee3}
   .deck::after{content:"";display:block;width:88px;height:4px;margin-top:16px;background:var(--vermilion)}
   .lead{color:rgba(243,238,227,.86)}
@@ -1567,7 +1567,7 @@
   html[data-mood="夜"] .sub-tag,html[data-mood="深夜"] .sub-tag{color:#f0b49a}
   html[data-mood="夜"] .time-btn,html[data-mood="深夜"] .time-btn,html[data-mood="夜"] .time-hint,html[data-mood="深夜"] .time-hint{color:#f3eee3}
   html[data-mood="夜"] .stamp-status,html[data-mood="深夜"] .stamp-status{color:rgba(243,238,227,.75)}
-  html[data-mood="夜"] .hero-title,html[data-mood="深夜"] .hero-title{text-shadow:4px 4px 0 rgba(107,145,140,.55),10px 12px 34px rgba(0,0,0,.45)}
+  html[data-mood="夜"] .hero-title,html[data-mood="深夜"] .hero-title{text-shadow:2px 2px 0 rgba(107,145,140,.28),5px 7px 18px rgba(0,0,0,.22)}
   /* 読書の進み＝猫が階段を降りながら進む */
   #scrollProgress{position:fixed;left:0;top:0;height:30px;width:100%;z-index:60;pointer-events:none;--p:0;--step:0px}
   #scrollProgress::before{content:"";position:absolute;left:0;bottom:3px;height:3px;width:calc(var(--p)*1%);background:linear-gradient(90deg,var(--vermilion),#d29f54);box-shadow:0 1px 8px rgba(183,74,56,.45)}
@@ -1587,7 +1587,7 @@
   .hero{position:relative;perspective:1200px}
   #dustCanvas{position:absolute;inset:-30px -10px;pointer-events:none;z-index:0;opacity:.9}
   .hero-copy,.visual-band{position:relative;z-index:1}
-  .hero-title{text-shadow:3px 3px 0 rgba(200,220,212,.9),9px 11px 0 rgba(183,74,56,.14)}
+  .hero-title{text-shadow:2px 2px 0 rgba(200,220,212,.45),5px 6px 0 rgba(183,74,56,.07)}
   .hero-title .period{display:inline-block;animation:periodPulse 3.2s ease-in-out infinite}
   @keyframes periodPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.08)}}
   .photo-card{transform-style:preserve-3d;will-change:transform;transition:box-shadow .35s ease}
