@@ -1327,6 +1327,140 @@
     .hero-title,.hero-copy .deck{animation:none}
     .ticket:active{transform:none}
   }
+
+  /* === 2026-12-28 大胆版（kei「デザインごと変えても大丈夫。雰囲気は変えない」「多少大胆でもいい」） ===
+     参考: godly.website / landdding.com（大きな文字・余白・階層）、cta.gallery（札の押せる感）、
+     motionin.design（動きは一点）。紙色・ミント・朱・明朝・札・ZINE感はそのまま。
+     このブロックを消せば直前の状態に戻る。 */
+  .page{max-width:1220px;padding:0 3.2vw 72px}
+  .masthead{margin:0 -3.2vw;padding:14px 3.2vw 12px}
+  .masthead-inner{max-width:1220px}
+  .time-strip{padding:14px 0 12px;font-size:13.5px}
+
+  /* ヒーロー: 名前を主役に、写真を大きく、余白で呼吸させる */
+  .hero{grid-template-columns:minmax(0,1fr) 292px 46px;gap:44px;padding:68px 0 60px}
+  .plane-arch{right:6px;top:-52px;width:min(540px,72vw);height:min(580px,80vw);opacity:.85}
+  .kicker{font-size:13px;padding:7px 15px}
+  .sub-tag{font-size:12px}
+  .hero-title{margin:26px 0 14px;font-size:clamp(88px,12.5vw,176px);letter-spacing:-.03em}
+  .deck{margin-top:18px;font-size:clamp(24px,3.2vw,36px);letter-spacing:.06em}
+  .lead{margin-top:24px;max-width:600px;font-size:17px;line-height:2.1}
+  .motif-row{margin-top:36px;max-width:600px}
+  .motif{padding:17px 4px 15px}
+  .stamp-row{margin-top:30px}
+  .portrait-col{margin-top:34px}
+  .portrait-frame-wrap{max-width:292px}
+  .portrait-scene{width:292px;margin-top:22px}
+
+  /* 文字帯: 細く、間隔を広く */
+  .marquee-wrap{margin:0 -3.2vw}
+  .marquee-group{gap:36px;padding:10px 18px;font-size:12px;letter-spacing:.24em}
+
+  /* 誌面: 幅を広げ、区切りごとに大きく空ける */
+  main{grid-template-columns:minmax(0,1040px);gap:64px;padding:68px 0 44px}
+  .panel{padding:40px 42px 36px}
+  .panel-head{padding-bottom:16px;margin-bottom:10px}
+  .panel-head h2{font-size:29px;letter-spacing:.08em}
+  .panel-kicker{font-size:11px;letter-spacing:.22em}
+  .group-label{font-size:11px;letter-spacing:.22em;margin:26px 0 10px}
+
+  /* 札: 高さを揃え、傾きを半分に、名前を大きく（QRは読み取れる大きさ維持） */
+  .ticket-grid{gap:14px}
+  .ticket{min-height:122px;padding:16px 116px 15px 19px}
+  .ticket::after{right:100px}
+  .ticket-qr{right:12px;width:78px;height:78px}
+  .ticket .t-name{font-size:24px}
+  .ticket .t-note{font-size:11.5px;margin-top:5px}
+  .ticket .no{font-size:10.5px}
+  .t-note-big{min-height:138px;transform:rotate(-.3deg)}
+  .t-note-big .t-name{font-size:42px}
+  .t-note-big .vertical{right:122px}
+  .t-threads{transform:rotate(.25deg)}
+  .t-x{transform:rotate(-.25deg)}
+  .t-ig{min-height:104px;transform:rotate(.18deg)}
+  .t-shop{min-height:138px;transform:rotate(-.22deg)}
+  .t-shop .t-name{font-size:32px}
+  .t-shop .open-sign{right:122px}
+  .t-store-threads{transform:rotate(.3deg)}
+  .t-store-ig{transform:rotate(-.3deg)}
+  .ticket:hover,.ticket:focus-visible,.ticket.is-touched{transform:translate(-2px,-5px) rotate(-.2deg)}
+
+  footer{padding-top:26px;font-size:13px}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:minmax(0,1fr) 220px 40px;gap:28px;padding:52px 0 48px}
+    .portrait-frame-wrap,.portrait-scene{max-width:220px;width:220px}
+    .panel{padding:32px 28px 28px}
+  }
+  @media (max-width:720px){
+    .page{padding:0 18px 52px}
+    .masthead{margin:0 -18px;padding:12px 18px 10px}
+    .hero{grid-template-columns:minmax(0,1fr) 128px;gap:16px;padding:34px 0 36px}
+    .plane-arch{width:264px;height:316px;right:-52px;top:-16px}
+    .hero-title{margin:18px 0 8px;font-size:clamp(46px,13vw,66px)}
+    .deck{margin-top:12px;font-size:18px;letter-spacing:.02em}
+    .lead{margin-top:16px;font-size:14.5px;line-height:2}
+    .motif-row{margin-top:24px}
+    .motif{padding:12px 2px 11px}
+    .stamp-row{margin-top:22px}
+    .portrait-col{margin-top:44px}
+    .portrait-frame-wrap{max-width:128px}
+    .portrait-scene{width:128px;margin-top:14px}
+    .marquee-wrap{margin:0 -18px}
+    .marquee-group{gap:24px;padding:9px 12px;font-size:11px}
+    main{gap:44px;padding:44px 0 32px}
+    .panel{padding:26px 18px 22px}
+    .panel-head h2{font-size:22px}
+    .group-label{margin:20px 0 8px}
+    .ticket-grid{gap:10px}
+    .ticket{min-height:108px;padding:13px 90px 12px 14px}
+    .ticket::after{right:80px}
+    .ticket-qr{right:8px;width:64px;height:64px}
+    .ticket .t-name{font-size:17px;white-space:nowrap}
+    .ticket .t-note{font-size:9.5px}
+    .t-note-big{min-height:118px}
+    .t-note-big .t-name{font-size:32px}
+    .t-note-big .vertical{right:96px}
+    .t-shop{min-height:118px}
+    .t-shop .t-name{font-size:26px}
+    .t-shop .open-sign{right:96px}
+    .t-store-threads .t-name,.t-store-ig .t-name{font-size:14.5px;letter-spacing:0}
+  }
+
+  /* === 2026-12-28 動きと立体感（kei「動きとかあるといいです。あまりのっぺりしない感じで」） ===
+     motionin.design寄り。スクロールで静かに浮かび上がる／影と重なりで奥行き／
+     ヒーローの色面と写真が少しだけずれて動く。酔うほどは動かさない。
+     prefers-reduced-motionでは全て止まる。このブロックと末尾のscriptを消せば戻る。 */
+  .panel-wrap::before{inset:14px -12px -14px 14px;box-shadow:18px 24px 44px rgba(31,42,38,.13)}
+  .panel{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,14px 20px 40px rgba(31,42,38,.13),3px 6px 14px rgba(31,42,38,.07)}
+  .ticket{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,7px 10px 22px rgba(31,42,38,.14),2px 3px 8px rgba(31,42,38,.08)}
+  .ticket:hover,.ticket:focus-visible,.ticket.is-touched{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,14px 20px 34px rgba(31,42,38,.20),4px 6px 12px rgba(31,42,38,.10)}
+  .photo-card{box-shadow:0 1px 0 rgba(255,255,255,.85) inset,16px 22px 40px rgba(31,42,38,.20),4px 8px 16px rgba(31,42,38,.10);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+  .portrait-col:hover .photo-card{transform:rotate(-1.1deg) translateY(-4px)}
+  .portrait-scene{box-shadow:10px 14px 28px rgba(31,42,38,.14)}
+  .marquee-track{animation-duration:38s}
+  .motif{transition:transform .3s cubic-bezier(.22,1,.36,1),color .3s ease}
+  .motif:hover{transform:translateY(-3px)}
+  @keyframes dotPulse{0%,100%{box-shadow:0 0 0 3px rgba(107,145,140,.18)}50%{box-shadow:0 0 0 6px rgba(107,145,140,.06)}}
+  .time-dot{animation:dotPulse 2.8s ease-in-out infinite}
+  /* スクロールで浮かび上がる（JSが .rv を付けた要素だけ。JS無効時はそのまま表示） */
+  .rv{opacity:0;translate:0 26px}
+  .rv.in{opacity:1;translate:0 0;transition:opacity .85s ease,translate .85s cubic-bezier(.22,1,.36,1)}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;translate:none}
+    .rv.in{transition:none}
+    .time-dot{animation:none}
+    .portrait-col:hover .photo-card,.motif:hover{transform:none}
+  }
+  /* スマホ微調整: 札の名前がQRに被らない大きさへ、見出しは一行に */
+  @media (max-width:720px){
+    .kicker{font-size:10px;padding:6px 10px}
+    .panel-head h2{font-size:20px;white-space:nowrap}
+    .t-threads .t-name,.t-x .t-name{font-size:14.5px}
+    .t-store-threads .t-name,.t-store-ig .t-name{font-size:11.5px}
+    .ticket .t-note{white-space:normal}
+    .panel-wrap::before{inset:9px -7px -9px 9px}
+  }
 </style>
 </head>
 <body>
@@ -1718,6 +1852,41 @@
     } else {
       loadFeed();
     }
+  }
+})();
+</script>
+<script>
+/* 2026-12-28 動き: スクロールで浮かび上がる＋ヒーローの色面/写真の小さなずれ。
+   prefers-reduced-motionでは何もしない。消せば動きだけ止まる。 */
+(function(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var targets=document.querySelectorAll(".panel-wrap,.ticket,.group-label,.feed-col,.motif-row,.stamp-row");
+  if("IntersectionObserver" in window&&targets.length){
+    targets.forEach(function(el,i){
+      el.classList.add("rv");
+      if(el.classList.contains("ticket"))el.style.transitionDelay=((i%4)*70)+"ms";
+    });
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+      });
+    },{rootMargin:"0px 0px -8% 0px",threshold:0.08});
+    targets.forEach(function(el){io.observe(el);});
+  }
+  var arch=document.querySelector(".plane-arch");
+  var portrait=document.querySelector(".portrait-col");
+  if(arch||portrait){
+    var ticking=false;
+    var update=function(){
+      var y=Math.min(window.scrollY||0,700);
+      if(arch)arch.style.translate="0 "+(y*0.07).toFixed(1)+"px";
+      if(portrait)portrait.style.translate="0 "+(-y*0.035).toFixed(1)+"px";
+      ticking=false;
+    };
+    window.addEventListener("scroll",function(){
+      if(!ticking){window.requestAnimationFrame(update);ticking=true;}
+    },{passive:true});
+    update();
   }
 })();
 </script>
