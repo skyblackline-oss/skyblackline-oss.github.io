@@ -1712,6 +1712,173 @@
     .mast-nav a,.ticket{transition:none}
     .mast-nav a:hover,.ticket:hover{transform:none}
   }
+
+  /* === 2026-12-31 大きく改良（kei「大きく改良できますか？」） ===
+     一文のデザイン命題: 空の色から地下の灯りへ、階段を降りるように読む一枚。
+     写真の色（深い紺・ミント・生成り・朱）から配色を展開し、余白は8px刻み。
+     やらないこと: 文字帯・均一カード・テープ/穴/バーコード等の装飾・
+     内容を隠すフェード・全大文字の小見出しの乱用。
+     このブロックを消せば直前に戻る。 */
+  :root{
+    --u:8px;
+    --sky-top:#a9cadd; --sky-mid:#e3ecdf; --ground:#f3eee3;
+    --deep:#1d2f3d; --deep-2:#16242f;
+    --hero-ink:#1e2b33; --hero-sub:rgba(30,43,51,.78);
+  }
+  html[data-mood="朝"]{--sky-top:#cfe0d8;--sky-mid:#f4ead2;--ground:#f6f1e6}
+  html[data-mood="夕方"]{--sky-top:#e8b48c;--sky-mid:#f0ddc2;--ground:#f3e9d8;--hero-ink:#33241e;--hero-sub:rgba(51,36,30,.8)}
+  html[data-mood="夜"]{--sky-top:#2e4356;--sky-mid:#24384a;--ground:#1d2f3d;--hero-ink:#f3eee3;--hero-sub:rgba(243,238,227,.85)}
+  html[data-mood="深夜"]{--sky-top:#223242;--sky-mid:#1a2836;--ground:#16242f;--hero-ink:#f3eee3;--hero-sub:rgba(243,238,227,.85)}
+
+  body{background:var(--ground)}
+  .page{max-width:none;margin:0;padding:0}
+  /* 装飾を外す */
+  .marquee-wrap,.motif-row,.tape,.tape-mini,.hole,.barcode,.open-sign,.head-ornament,.plane-strip{display:none!important}
+  .rv,.reveal{opacity:1!important}
+  .rv{translate:0 16px}
+  .rv.in{translate:0 0}
+  .reveal{transform:translateY(16px)}
+  .reveal.is-in{transform:none}
+
+  /* マストヘッド: 細く、紙の上 */
+  .masthead{margin:0;padding:calc(var(--u)*2) 5vw;border-top:none;border-bottom:1px solid rgba(34,38,36,.25);box-shadow:none;background:rgba(246,241,230,.88)}
+  .masthead-inner{max-width:none}
+  .mast-issue{display:none}
+  .mast-nav a{border:none;background:transparent;box-shadow:none;padding:6px 4px}
+  .mast-nav{gap:calc(var(--u)*3)}
+  .mast-nav a:hover,.mast-nav a:focus-visible{transform:none;box-shadow:none;color:var(--vermilion)}
+  .time-strip{padding:calc(var(--u)*1.5) 5vw;border-bottom:none}
+
+  /* ヒーロー: 空から降りる一画面 */
+  .hero{
+    margin:0;padding:calc(var(--u)*8) 5vw calc(var(--u)*10);
+    min-height:calc(100svh - 118px);align-content:center;align-items:center;
+    grid-template-columns:minmax(0,1.3fr) minmax(280px,400px) 48px;gap:calc(var(--u)*7);
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 46%,var(--ground) 100%);
+    box-shadow:none;border-bottom:none;color:var(--hero-ink);
+    transition:background 1.2s ease,color 1.2s ease;
+  }
+  .hero::after{display:none}
+  .hero::before{opacity:.16;height:72px;bottom:0}
+  .plane-arch{width:min(560px,60vw);height:min(560px,60vw);right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,223,.75),rgba(255,246,223,0) 68%);border:none;box-shadow:none}
+  .kicker-row{gap:calc(var(--u)*2)}
+  .kicker{background:none;border:none;box-shadow:none;transform:none;padding:0;color:var(--hero-ink);font-size:13px;letter-spacing:.14em}
+  .sub-tag{color:var(--vermilion);font-size:12px;letter-spacing:.14em}
+  html[data-mood="夜"] .sub-tag,html[data-mood="深夜"] .sub-tag{color:#e8a08c}
+  .hero-title{font-size:clamp(96px,15vw,216px);line-height:1.02;margin:calc(var(--u)*3) 0 calc(var(--u)*2);color:var(--hero-ink);text-shadow:none;letter-spacing:.02em}
+  .hero-title .period{color:var(--vermilion);text-shadow:none}
+  .deck{font-size:clamp(24px,3.4vw,40px);color:var(--hero-ink);border-bottom:none;padding:0;letter-spacing:.06em}
+  .deck::after{width:calc(var(--u)*9);height:5px;margin-top:calc(var(--u)*2.5);background:var(--vermilion)}
+  .lead{font-size:17px;line-height:2.1;color:var(--hero-sub);max-width:34em;margin-top:calc(var(--u)*4)}
+  .stamp-row{margin-top:calc(var(--u)*5)}
+  .hanko-btn{transform:rotate(-2deg)}
+  .stamp-status{color:var(--hero-sub)}
+  .pillar{border-left:1px solid rgba(127,150,160,.45)}
+  .pillar-text{color:var(--hero-ink);font-size:22px;letter-spacing:.32em}
+  /* 写真: 額縁をやめ、アーチの窓に */
+  .portrait-col{transform:none;animation:none;align-items:stretch}
+  .portrait-frame-wrap{max-width:none;width:100%}
+  .portrait-frame-wrap::before{display:none}
+  .photo-card{padding:0;border:none;background:none;box-shadow:0 32px 64px rgba(22,36,47,.28);border-radius:999px 999px 24px 24px;overflow:hidden}
+  .portrait-col:hover .photo-card{transform:translateY(-4px)}
+  .photo-window{border-radius:inherit}
+  .photo-window img{display:block;width:100%;height:auto}
+  .portrait-scene{width:100%;max-width:none;margin-top:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*2) var(--u);transform:none;background:rgba(250,247,240,.92);border:1px solid rgba(34,38,36,.16);border-radius:16px;box-shadow:0 16px 36px rgba(22,36,47,.16)}
+
+  /* 目次: 札のカード並びを、一覧の行に */
+  main{padding:0}
+  .panel-wrap::before{display:none}
+  .panel{padding:calc(var(--u)*10) 5vw calc(var(--u)*8);background:transparent;border:none;box-shadow:none}
+  .panel-head{border-bottom:2px solid var(--ink);padding-bottom:calc(var(--u)*3);margin-bottom:calc(var(--u)*2)}
+  .panel-head h2{font-size:clamp(32px,4.5vw,52px);letter-spacing:.04em}
+  .panel-head h2::before{content:"";display:none}
+  .panel-kicker{letter-spacing:.28em}
+  .board-label{margin:calc(var(--u)*5) 0 var(--u);font-size:12px;letter-spacing:.2em;color:var(--ink-muted)}
+  .ticket-grid{display:block}
+  .ticket{
+    display:grid;grid-template-columns:110px minmax(0,1fr) 40px 76px 28px;align-items:center;column-gap:calc(var(--u)*3);
+    min-height:0;padding:calc(var(--u)*3) calc(var(--u)*2);margin:0;
+    background:transparent!important;border:none;border-top:1px solid rgba(34,38,36,.28);border-radius:0;box-shadow:none;
+    transform:none!important;color:var(--ink);overflow:visible;
+    transition:background-color .25s ease,color .25s ease,padding-left .25s ease;
+  }
+  .ticket:last-child{border-bottom:1px solid rgba(34,38,36,.28)}
+  .ticket::before{display:none}
+  .ticket-top,.ticket-bottom{display:contents}
+  .ticket .no{grid-column:1;font-size:12px;letter-spacing:.16em;color:var(--ink-muted);transition:color .25s ease}
+  .ticket .t-name{grid-column:2;font-size:clamp(26px,3.6vw,42px);font-weight:700;line-height:1.25;letter-spacing:.02em}
+  .ticket .t-note{grid-column:2;font-size:13px;color:var(--ink-muted);margin-top:2px;transition:color .25s ease}
+  .ticket .icon{grid-column:3;grid-row:1/span 2;width:34px;height:34px;justify-self:center}
+  .ticket-qr{grid-column:4;grid-row:1/span 2;position:static;width:76px;height:76px;background:#fffdf8;padding:5px;border:1px solid rgba(34,38,36,.2)}
+  .ticket-qr svg{display:block;width:100%;height:100%}
+  .t-arrow{grid-column:5;grid-row:1/span 2;position:static;font-size:22px;justify-self:end;transition:transform .25s ease}
+  .t-note-big .t-name,.t-hatena .t-name,.t-shop .t-name{font-size:clamp(30px,4.2vw,50px)}
+  @media(hover:hover){
+    .ticket:hover,.ticket:focus-visible{background:var(--deep)!important;color:#f3eee3;padding-left:calc(var(--u)*4);box-shadow:none;transform:none!important}
+    .ticket:hover .no,.ticket:hover .t-note,.ticket:focus-visible .no,.ticket:focus-visible .t-note{color:rgba(243,238,227,.75)}
+    .ticket:hover .t-arrow{transform:translate(3px,-3px)}
+  }
+  .ticket:focus-visible{outline:2px solid var(--vermilion);outline-offset:-2px}
+
+  /* 最近の投稿: 地下の濃い面、全幅 */
+  .feed-wrap{margin-top:0}
+  .panel.feed-panel{background:linear-gradient(180deg,var(--deep),var(--deep-2));color:#f3eee3;padding-top:calc(var(--u)*10);padding-bottom:calc(var(--u)*10)}
+  .feed-panel .panel-head{border-bottom-color:rgba(243,238,227,.7)}
+  .feed-grid{gap:calc(var(--u)*4)}
+  .feed-box{border-radius:16px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+
+  footer{padding:calc(var(--u)*8) 5vw calc(var(--u)*10);background:var(--deep-2);color:#f3eee3;font-size:clamp(20px,3vw,30px);text-align:left}
+  footer .footer-scene svg{filter:invert(.92) sepia(.2)}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:minmax(0,1.2fr) minmax(220px,320px) 40px;gap:calc(var(--u)*4);padding:calc(var(--u)*6) 5vw calc(var(--u)*8)}
+  }
+  @media (max-width:720px){
+    .masthead{padding:calc(var(--u)*1.5) 5vw}
+    .hero{grid-template-columns:minmax(0,1fr) 132px;gap:calc(var(--u)*2.5);min-height:0;padding:calc(var(--u)*5) 5vw calc(var(--u)*7);margin:0;align-items:start}
+    .hero-title{font-size:clamp(58px,17vw,84px);margin-top:calc(var(--u)*2)}
+    .deck{font-size:21px}
+    .lead{font-size:14.5px;line-height:2}
+    .kicker{font-size:11px}
+    .sub-tag{display:none}
+    .portrait-col{margin-top:calc(var(--u)*6)}
+    .portrait-scene{padding:var(--u)}
+    .pillar{display:none}
+    .panel{padding:calc(var(--u)*7) 5vw calc(var(--u)*6)}
+    .ticket{grid-template-columns:minmax(0,1fr) 64px 22px;column-gap:calc(var(--u)*2);padding:calc(var(--u)*2.5) 0}
+    .ticket .no{grid-column:1;font-size:10.5px}
+    .ticket .t-name{grid-column:1;font-size:25px}
+    .t-note-big .t-name,.t-hatena .t-name,.t-shop .t-name{font-size:29px}
+    .ticket .t-note{grid-column:1;font-size:12px}
+    .ticket .icon{display:none}
+    .ticket-qr{grid-column:2;width:64px;height:64px}
+    .t-arrow{grid-column:3;font-size:18px}
+    footer{padding:calc(var(--u)*6) 5vw calc(var(--u)*8)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticket,.hero{transition:none}
+    .rv,.reveal{translate:none;transform:none}
+  }
+
+
+  /* 検品修正: 入場アニメーションで本文が消えない・題字を1行に */
+  .kicker-row,.hero-copy .lead,.hero-copy .stamp-row,.portrait-col{animation:none!important}
+  .hero-title{font-size:clamp(88px,12.5vw,176px);white-space:nowrap}
+  .panel-wrap::after{display:none!important}
+  @media (max-width:720px){.hero-title{font-size:clamp(52px,15.5vw,72px)}}
+
+  .hero-title,.hero-copy .deck{animation:none!important}
+  .panel.links-panel::before,.panel.links-panel::after{display:none!important}
+  main{display:block}
+  .panel.links-panel{background:transparent}
+  .ticket::after{display:none!important}
+  .ticket .t-arrow{display:block;position:static;grid-column:5;grid-row:1/span 2;font-size:22px;justify-self:end}
+  .ticket-qr{transform:none;box-shadow:none}
+  @media (max-width:720px){.ticket .t-arrow{grid-column:3;font-size:18px}}
+  .photo-window{aspect-ratio:4/4.4;border:none}
+  .photo-window img{height:100%;object-fit:cover;object-position:50% 4%}
+  .rv{translate:none!important;transition:none!important}
+  .reveal{transform:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -1866,7 +2033,7 @@
         </div>
 
         <div class="ticket-board">
-          <div class="board-label">書くこと・SNS — 札を引く</div>
+          <div class="board-label">書くこと・SNS</div>
           <div class="ticket-grid">
             <a class="ticket t-note-big has-barcode" href="https://note.com/kazeraku" target="_blank" rel="noopener noreferrer" aria-label="note">
               <span class="tape-mini" aria-hidden="true"></span><span class="hole" aria-hidden="true"></span>
@@ -1946,7 +2113,7 @@
               <div class="threads-pair">
                 <div>
                   <p class="threads-sub">最新の投稿</p>
-                  <blockquote class="text-post-media" data-text-post-permalink="https://www.threads.com/@kanett3214/post/DhgBazNjnQP?utm_source=th_embed&amp;utm_campaign=threads_api" data-text-post-version="0" id="ig-tp-kanett3214-latest" style=" background:#FFF; border-width: 1px; border-style: solid; border-color: #00000026; border-radius: 16px; max-width:540px; margin: 1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);" data-theme="light"> <a href="https://www.threads.com/@kanett3214/post/DhgBazNjnQP?utm_source=th_embed&amp;utm_campaign=threads_api" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family: -apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"> <div style=" padding: 40px; display: flex; flex-direction: column; align-items: center;">
+                  <blockquote class="text-post-media" data-text-post-permalink="https://www.threads.com/@kanett3214/post/DhidulgGEpg?utm_source=th_embed&amp;utm_campaign=threads_api" data-text-post-version="0" id="ig-tp-kanett3214-latest" style=" background:#FFF; border-width: 1px; border-style: solid; border-color: #00000026; border-radius: 16px; max-width:540px; margin: 1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);" data-theme="light"> <a href="https://www.threads.com/@kanett3214/post/DhidulgGEpg?utm_source=th_embed&amp;utm_campaign=threads_api" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family: -apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"> <div style=" padding: 40px; display: flex; flex-direction: column; align-items: center;">
 <div style=" display:block; height:32px; width:32px; padding-bottom:20px;"> <svg aria-label="Threads" height="32px" role="img" viewbox="0 0 192 192" width="32px" xmlns="http://www.w3.org/2000/svg"> <path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"></path></svg>
 </div>
 <div style=" font-size: 15px; line-height: 21px; color: #000000; font-weight: 600; "> View on Threads</div>
