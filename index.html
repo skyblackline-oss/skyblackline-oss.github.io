@@ -1879,6 +1879,99 @@
   .photo-window img{height:100%;object-fit:cover;object-position:50% 4%}
   .rv{translate:none!important;transition:none!important}
   .reveal{transform:none!important;transition:none!important}
+
+  /* === 2026-12-31 目次を札に戻す（kei「前みたいにデザイン性を持たせてスマホの画面に収まる感じ」） ===
+     色面の札＋半券QR。スマホは2列・全5段で目次が1画面程度に収まる高さ。
+     このブロックを消せば一覧の行に戻る。 */
+  .panel.links-panel{padding:56px 5vw 48px}
+  .links-panel .panel-head{padding-bottom:14px;margin-bottom:4px}
+  .links-panel .board-label{margin:24px 0 10px}
+  .links-panel .ticket-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .links-panel .ticket-grid:has(.t-shop){grid-template-columns:repeat(3,1fr)}
+  .links-panel .t-note-big,.links-panel .t-ig,.links-panel .t-hatena{grid-column:span 2}
+  .links-panel .ticket{
+    display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+    min-height:118px;padding:14px 80px 13px 16px;margin:0;
+    border:1.5px solid rgba(34,38,36,.72);border-radius:18px 6px 18px 6px;
+    box-shadow:0 1px 0 rgba(255,255,255,.75) inset,6px 9px 20px rgba(31,42,38,.14);
+    color:var(--ink);overflow:hidden;position:relative;
+    transform:rotate(-.45deg)!important;
+    transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,filter .25s ease;
+  }
+  .links-panel .ticket:nth-child(even){transform:rotate(.45deg)!important}
+  .links-panel .ticket::before{content:"";display:block;position:absolute;inset:0;background:radial-gradient(ellipse 85% 65% at 10% 0%,rgba(255,255,255,.5),transparent 55%),linear-gradient(155deg,transparent 58%,rgba(34,38,36,.08));pointer-events:none}
+  .links-panel .ticket::after{content:"";display:block!important;position:absolute;right:68px;top:9px;bottom:9px;width:0;border-left:2px dashed rgba(34,38,36,.3);pointer-events:none}
+  .links-panel .t-x::after,.links-panel .t-shop::after{border-left-color:rgba(243,238,227,.4)}
+  .links-panel .ticket-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+  .links-panel .ticket-bottom{display:block;position:relative;z-index:1;min-width:0}
+  .links-panel .ticket .no{font-size:10px;font-weight:900;letter-spacing:.18em;color:inherit;opacity:.62}
+  .links-panel .ticket .icon{width:30px;height:30px;flex-shrink:0}
+  .links-panel .ticket .t-name{display:block;font-size:22px;font-weight:900;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
+  .links-panel .t-note-big .t-name{font-size:30px}
+  .links-panel .t-hatena .t-name,.links-panel .t-shop .t-name{font-size:25px}
+  .links-panel .ticket .t-note{display:block;margin-top:3px;font-size:11px;font-weight:700;line-height:1.45;color:inherit;opacity:.74}
+  .links-panel .ticket-qr{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:52px;height:52px;padding:3px;background:#fffdf8;border:1.5px solid rgba(34,38,36,.65);border-radius:7px;box-shadow:3px 4px 0 rgba(34,38,36,.14);z-index:2;line-height:0}
+  .links-panel .ticket .t-arrow{display:none!important}
+  .links-panel .t-note-big{background:linear-gradient(145deg,#f7e8c8,#ecd9ae)!important;color:#2c2a20}
+  .links-panel .t-threads{background:linear-gradient(150deg,#d7e7df,#bcd4c9)!important}
+  .links-panel .t-x{background:linear-gradient(150deg,#354d63,#26394b)!important;color:#f3ede0}
+  .links-panel .t-ig{background:linear-gradient(120deg,#f3e3d3,#e9d8c8 55%,#d8e4dc)!important}
+  .links-panel .t-hatena{background:linear-gradient(145deg,#cfe4f2,#a9cde6)!important;color:#17344a}
+  .links-panel .t-shop{background:linear-gradient(145deg,#2b3f52,#1f2f3f)!important;color:#f6f1e6}
+  .links-panel .t-store-threads{background:linear-gradient(150deg,#e6efe9,#cfe0d8)!important}
+  .links-panel .t-store-ig{background:linear-gradient(150deg,#f1e2c4,#e6d3ab)!important}
+  @media(hover:hover){
+    .links-panel .ticket:hover,.links-panel .ticket:focus-visible{transform:translateY(-5px) rotate(0deg)!important;filter:brightness(1.05);box-shadow:0 1px 0 rgba(255,255,255,.85) inset,12px 18px 32px rgba(31,42,38,.2);padding-left:16px}
+    .links-panel .t-note-big:hover{background:linear-gradient(145deg,#f7e8c8,#ecd9ae)!important;color:#2c2a20}
+    .links-panel .t-threads:hover{background:linear-gradient(150deg,#d7e7df,#bcd4c9)!important;color:var(--ink)}
+    .links-panel .t-x:hover{background:linear-gradient(150deg,#354d63,#26394b)!important;color:#f3ede0}
+    .links-panel .t-ig:hover{background:linear-gradient(120deg,#f3e3d3,#e9d8c8 55%,#d8e4dc)!important;color:var(--ink)}
+    .links-panel .t-hatena:hover{background:linear-gradient(145deg,#cfe4f2,#a9cde6)!important;color:#17344a}
+    .links-panel .t-shop:hover{background:linear-gradient(145deg,#2b3f52,#1f2f3f)!important;color:#f6f1e6}
+    .links-panel .t-store-threads:hover{background:linear-gradient(150deg,#e6efe9,#cfe0d8)!important;color:var(--ink)}
+    .links-panel .t-store-ig:hover{background:linear-gradient(150deg,#f1e2c4,#e6d3ab)!important;color:var(--ink)}
+  }
+  .links-panel .ticket:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+  @media (max-width:720px){
+    .panel.links-panel{padding:32px 16px 28px}
+    .links-panel .panel-head{padding-bottom:10px}
+    .links-panel .panel-head h2{font-size:29px}
+    .links-panel .board-label{margin:16px 0 8px;font-size:11px}
+    .links-panel .ticket-grid,.links-panel .ticket-grid:has(.t-shop){grid-template-columns:1fr 1fr;gap:9px}
+    .links-panel .t-note-big,.links-panel .t-ig{grid-column:span 1}
+    .links-panel .t-hatena,.links-panel .t-shop{grid-column:span 2}
+    .links-panel .ticket{min-height:84px;padding:10px 66px 9px 12px;border-radius:15px 5px 15px 5px;gap:5px}
+    .links-panel .ticket::after{right:57px;top:7px;bottom:7px}
+    .links-panel .ticket-qr{right:7px;width:46px;height:46px;padding:2px;border-radius:6px}
+    .links-panel .t-hatena .ticket-qr,.links-panel .t-shop .ticket-qr{width:54px;height:54px}
+    .links-panel .t-hatena,.links-panel .t-shop{padding-right:78px}
+    .links-panel .t-hatena::after,.links-panel .t-shop::after{right:68px}
+    .links-panel .ticket .no{font-size:9px;letter-spacing:.1em}
+    .links-panel .ticket .icon{width:24px;height:24px}
+    .links-panel .ticket .t-name{font-size:16.5px}
+    .links-panel .t-note-big .t-name{font-size:22px}
+    .links-panel .t-hatena .t-name,.links-panel .t-shop .t-name{font-size:20px}
+    .links-panel .t-store-threads .t-name,.links-panel .t-store-ig .t-name{font-size:14.5px;letter-spacing:0}
+    .links-panel .ticket .t-note{font-size:9.5px;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .links-panel .ticket{transition:none}
+    .links-panel .ticket:hover{transform:none!important}
+  }
+
+  /* 列指定の競合を解消（旧6列グリッドのspan指定を上書き） */
+  .links-panel .ticket{grid-column:span 1}
+  .links-panel .t-note-big,.links-panel .t-ig,.links-panel .t-hatena{grid-column:span 2}
+  @media (max-width:720px){
+    .links-panel .ticket{grid-column:span 1}
+    .links-panel .t-hatena,.links-panel .t-shop{grid-column:span 2}
+  }
+
+  .links-panel .ticket{align-items:stretch;text-align:left}
+
+  html[data-mood="夜"] .links-panel .panel-head h2,html[data-mood="深夜"] .links-panel .panel-head h2{color:#f3eee3}
+  html[data-mood="夜"] .links-panel .panel-head,html[data-mood="深夜"] .links-panel .panel-head{border-bottom-color:rgba(243,238,227,.55)}
+  html[data-mood="夜"] .links-panel .board-label,html[data-mood="深夜"] .links-panel .board-label{color:rgba(243,238,227,.78)}
 </style>
 </head>
 <body>
@@ -2113,7 +2206,7 @@
               <div class="threads-pair">
                 <div>
                   <p class="threads-sub">最新の投稿</p>
-                  <blockquote class="text-post-media" data-text-post-permalink="https://www.threads.com/@kanett3214/post/DhidulgGEpg?utm_source=th_embed&amp;utm_campaign=threads_api" data-text-post-version="0" id="ig-tp-kanett3214-latest" style=" background:#FFF; border-width: 1px; border-style: solid; border-color: #00000026; border-radius: 16px; max-width:540px; margin: 1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);" data-theme="light"> <a href="https://www.threads.com/@kanett3214/post/DhidulgGEpg?utm_source=th_embed&amp;utm_campaign=threads_api" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family: -apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"> <div style=" padding: 40px; display: flex; flex-direction: column; align-items: center;">
+                  <blockquote class="text-post-media" data-text-post-permalink="https://www.threads.com/@kanett3214/post/Dhk5XxUD7l8?utm_source=th_embed&amp;utm_campaign=threads_api" data-text-post-version="0" id="ig-tp-kanett3214-latest" style=" background:#FFF; border-width: 1px; border-style: solid; border-color: #00000026; border-radius: 16px; max-width:540px; margin: 1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);" data-theme="light"> <a href="https://www.threads.com/@kanett3214/post/Dhk5XxUD7l8?utm_source=th_embed&amp;utm_campaign=threads_api" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family: -apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"> <div style=" padding: 40px; display: flex; flex-direction: column; align-items: center;">
 <div style=" display:block; height:32px; width:32px; padding-bottom:20px;"> <svg aria-label="Threads" height="32px" role="img" viewbox="0 0 192 192" width="32px" xmlns="http://www.w3.org/2000/svg"> <path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"></path></svg>
 </div>
 <div style=" font-size: 15px; line-height: 21px; color: #000000; font-weight: 600; "> View on Threads</div>
